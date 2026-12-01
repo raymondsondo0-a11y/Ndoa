@@ -41,6 +41,9 @@ jobs:
           cp -R report-studio deploy/
           cp -R api deploy/
           cat > deploy/.htaccess <<'HTACCESS'
+          RewriteEngine On
+          RewriteCond %{HTTPS} !=on
+          RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
           Options -Indexes
           DirectoryIndex index.html
           <IfModule mod_headers.c>
